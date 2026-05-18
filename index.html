@@ -1,652 +1,326 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Registro de Usuario</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro Completo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-start: #0f0c29;
-      --bg-mid: #302b63;
-      --bg-end: #24243e;
-      --card-bg: rgba(255, 255, 255, 0.06);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --input-bg: rgba(255, 255, 255, 0.07);
-      --input-border: rgba(255, 255, 255, 0.15);
-      --input-focus: rgba(138, 99, 255, 0.8);
-      --accent: #8a63ff;
-      --accent-2: #ff63c3;
-      --text-primary: #f0eeff;
-      --text-secondary: rgba(220, 210, 255, 0.65);
-      --error: #ff6b8a;
-      --success: #4fffb0;
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
-      padding: 2rem 1rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Blobs decorativos */
-    body::before, body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(80px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    body::before {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, rgba(138, 99, 255, 0.35), transparent 70%);
-      top: -100px;
-      left: -100px;
-    }
-    body::after {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(255, 99, 195, 0.3), transparent 70%);
-      bottom: -80px;
-      right: -80px;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 480px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 2.8rem 2.5rem;
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-      animation: fadeSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(32px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .card-header {
-      text-align: center;
-      margin-bottom: 2.2rem;
-    }
-
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      margin-bottom: 1.1rem;
-      box-shadow: 0 4px 24px rgba(138, 99, 255, 0.45);
-      font-size: 1.8rem;
-    }
-
-    h1 {
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      margin-top: .35rem;
-      font-size: .9rem;
-      color: var(--text-secondary);
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    label {
-      display: block;
-      font-size: .8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: .45rem;
-      letter-spacing: .4px;
-      text-transform: uppercase;
-    }
-
-    .input-wrapper {
-      position: relative;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 1.05rem;
-      pointer-events: none;
-      opacity: .75;
-    }
-
-    input {
-      width: 100%;
-      padding: .82rem 1rem .82rem 2.7rem;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: var(--radius-sm);
-      color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
-      font-size: .95rem;
-      transition: border-color .25s, box-shadow .25s, background .25s;
-      outline: none;
-    }
-
-    input::placeholder {
-      color: rgba(200, 190, 240, 0.35);
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      background: rgba(138, 99, 255, 0.08);
-      box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.2);
-    }
-
-    input.error {
-      border-color: var(--error);
-      box-shadow: 0 0 0 3px rgba(255, 107, 138, 0.18);
-    }
-
-    input.valid {
-      border-color: var(--success);
-      box-shadow: 0 0 0 3px rgba(79, 255, 176, 0.15);
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      opacity: .6;
-      transition: opacity .2s;
-      color: var(--text-primary);
-    }
-    .toggle-password:hover { opacity: 1; }
-
-    .error-msg {
-      display: none;
-      font-size: .75rem;
-      color: var(--error);
-      margin-top: .35rem;
-      padding-left: .15rem;
-      animation: shake .35s ease;
-    }
-    .error-msg.visible { display: block; }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25%       { transform: translateX(-4px); }
-      75%       { transform: translateX(4px); }
-    }
-
-    /* Barra de fortaleza de contraseña */
-    .strength-bar-wrap {
-      margin-top: .5rem;
-      display: none;
-    }
-    .strength-bar-wrap.visible { display: block; }
-    .strength-bar-track {
-      height: 4px;
-      background: rgba(255,255,255,.1);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .strength-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      width: 0%;
-      transition: width .4s ease, background .4s ease;
-    }
-    .strength-label {
-      font-size: .72rem;
-      margin-top: .3rem;
-      color: var(--text-secondary);
-    }
-
-    /* Botón */
-    .btn-submit {
-      width: 100%;
-      margin-top: .8rem;
-      padding: .95rem;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: .3px;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform .18s, box-shadow .18s, opacity .18s;
-      box-shadow: 0 4px 22px rgba(138, 99, 255, 0.45);
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(138, 99, 255, 0.55);
-    }
-
-    .btn-submit:active {
-      transform: translateY(0);
-    }
-
-    .btn-submit::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
-      opacity: 0;
-      transition: opacity .2s;
-    }
-    .btn-submit:hover::after { opacity: 1; }
-
-    .btn-submit:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* Spinner */
-    .spinner {
-      display: none;
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255,255,255,.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      margin: 0 auto;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Mensaje de éxito */
-    .success-overlay {
-      display: none;
-      position: absolute;
-      inset: 0;
-      border-radius: 24px;
-      background: rgba(15, 12, 41, 0.92);
-      backdrop-filter: blur(10px);
-      z-index: 10;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      animation: fadeSlideIn .5s ease both;
-    }
-    .success-overlay.visible { display: flex; }
-
-    .success-icon {
-      font-size: 4rem;
-      animation: popIn .5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes popIn {
-      from { transform: scale(0); }
-      to   { transform: scale(1); }
-    }
-
-    .success-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--success);
-    }
-    .success-sub {
-      font-size: .9rem;
-      color: var(--text-secondary);
-      text-align: center;
-      max-width: 280px;
-    }
-
-    .btn-reset {
-      margin-top: .5rem;
-      padding: .6rem 1.6rem;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 8px;
-      color: var(--text-primary);
-      font-family: 'Inter', sans-serif;
-      font-size: .85rem;
-      cursor: pointer;
-      transition: background .2s, border-color .2s;
-    }
-    .btn-reset:hover {
-      background: rgba(255,255,255,.07);
-      border-color: rgba(255,255,255,.35);
-    }
-
-    .login-link {
-      text-align: center;
-      margin-top: 1.4rem;
-      font-size: .85rem;
-      color: var(--text-secondary);
-    }
-    .login-link a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      transition: color .2s;
-    }
-    .login-link a:hover { color: var(--accent-2); }
-
-    /* Divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      margin: 1.5rem 0 1.2rem;
-      color: var(--text-secondary);
-      font-size: .78rem;
-    }
-    .divider::before, .divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--card-border);
-    }
-
-    @media (max-width: 520px) {
-      .card { padding: 2rem 1.4rem; }
-    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg1:#0f0c29;--bg2:#302b63;--bg3:#24243e;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--inp-bg:rgba(255,255,255,.07);--inp-border:rgba(255,255,255,.15);--accent:#8a63ff;--accent2:#ff63c3;--txt:#f0eeff;--txt2:rgba(220,210,255,.65);--err:#ff6b8a;--ok:#4fffb0;--r:10px}
+    body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));padding:2rem 1rem;position:relative;overflow-x:hidden}
+    body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
+    body::before{width:420px;height:420px;background:radial-gradient(circle,rgba(138,99,255,.35),transparent 70%);top:-100px;left:-100px}
+    body::after{width:380px;height:380px;background:radial-gradient(circle,rgba(255,99,195,.3),transparent 70%);bottom:-80px;right:-80px}
+    .card{position:relative;z-index:1;width:100%;max-width:560px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem 2.2rem;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 32px rgba(0,0,0,.45);animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .header{text-align:center;margin-bottom:1.8rem}
+    .logo{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:.8rem;box-shadow:0 4px 20px rgba(138,99,255,.45);font-size:1.6rem}
+    h1{font-size:1.5rem;font-weight:700;color:var(--txt)}
+    .sub{margin-top:.3rem;font-size:.85rem;color:var(--txt2)}
+    .progress{display:flex;gap:.5rem;margin-bottom:2rem}
+    .progress .step{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .4s}
+    .progress .step.active{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .step-label{text-align:center;font-size:.75rem;color:var(--txt2);margin-bottom:1.2rem;font-weight:500}
+    .page{display:none;animation:slideIn .35s ease both}
+    .page.active{display:block}
+    @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+    .row .full{grid-column:1/-1}
+    .fg{margin-bottom:1.1rem}
+    label{display:block;font-size:.72rem;font-weight:600;color:var(--txt2);margin-bottom:.35rem;letter-spacing:.4px;text-transform:uppercase}
+    .iw{position:relative}
+    .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;opacity:.7}
+    input,select,textarea{width:100%;padding:.75rem .9rem .75rem 2.4rem;background:var(--inp-bg);border:1px solid var(--inp-border);border-radius:var(--r);color:var(--txt);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border .25s,box-shadow .25s,background .25s}
+    select{padding-left:2.4rem;appearance:none;cursor:pointer}
+    textarea{resize:vertical;min-height:70px;padding-left:2.4rem}
+    input::placeholder,textarea::placeholder{color:rgba(200,190,240,.35)}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);background:rgba(138,99,255,.08);box-shadow:0 0 0 3px rgba(138,99,255,.2)}
+    input.error,select.error{border-color:var(--err);box-shadow:0 0 0 3px rgba(255,107,138,.18)}
+    .err-msg{display:none;font-size:.7rem;color:var(--err);margin-top:.3rem}
+    .err-msg.v{display:block;animation:shake .3s ease}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+    .btns{display:flex;gap:.8rem;margin-top:1.2rem}
+    .btn{flex:1;padding:.8rem;border:none;border-radius:var(--r);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
+    .btn-prev{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--border)}
+    .btn-prev:hover{background:rgba(255,255,255,.13)}
+    .btn-next,.btn-submit{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 18px rgba(138,99,255,.4)}
+    .btn-next:hover,.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(138,99,255,.5)}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;margin:0 auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .success{display:none;position:absolute;inset:0;border-radius:24px;background:rgba(15,12,41,.94);backdrop-filter:blur(10px);z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;animation:fadeIn .5s ease both}
+    .success.v{display:flex}
+    .success .icon{font-size:3.5rem;animation:pop .5s cubic-bezier(.22,1,.36,1) both}
+    @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+    .success h2{font-size:1.4rem;color:var(--ok);font-weight:700}
+    .success p{font-size:.85rem;color:var(--txt2);text-align:center;max-width:280px}
+    .btn-reset{margin-top:.5rem;padding:.55rem 1.4rem;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:var(--txt);font-family:'Inter',sans-serif;font-size:.82rem;cursor:pointer;transition:background .2s}
+    .btn-reset:hover{background:rgba(255,255,255,.07)}
+    .toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:.9rem;opacity:.6;color:var(--txt)}
+    .toggle-pw:hover{opacity:1}
+    @media(max-width:520px){.card{padding:1.8rem 1.2rem}.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-
-  <div class="card">
-
-    <!-- Overlay de éxito -->
-    <div class="success-overlay" id="successOverlay">
-      <div class="success-icon">🎉</div>
-      <div class="success-title">¡Registro exitoso!</div>
-      <div class="success-sub">Tu cuenta ha sido creada correctamente. ¡Bienvenido!</div>
-      <button class="btn-reset" id="btnReset">Registrar otro usuario</button>
-    </div>
-
-    <div class="card-header">
-      <div class="logo">✨</div>
-      <h1>Crear cuenta</h1>
-      <p class="subtitle">Completa los datos para registrarte</p>
-    </div>
-
-    <form id="registerForm" novalidate>
-
-      <!-- 1. Nombre completo -->
-      <div class="form-group">
-        <label for="fullName">Nombre completo</label>
-        <div class="input-wrapper">
-          <span class="input-icon">👤</span>
-          <input type="text" id="fullName" name="fullName" placeholder="Ej. María García López" autocomplete="name" />
-        </div>
-        <span class="error-msg" id="fullName-err">Por favor ingresa tu nombre completo (mín. 3 caracteres).</span>
-      </div>
-
-      <!-- 2. Correo electrónico -->
-      <div class="form-group">
-        <label for="email">Correo electrónico</label>
-        <div class="input-wrapper">
-          <span class="input-icon">📧</span>
-          <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" autocomplete="email" />
-        </div>
-        <span class="error-msg" id="email-err">Ingresa un correo electrónico válido.</span>
-      </div>
-
-      <!-- 3. Teléfono -->
-      <div class="form-group">
-        <label for="phone">Número de teléfono</label>
-        <div class="input-wrapper">
-          <span class="input-icon">📱</span>
-          <input type="tel" id="phone" name="phone" placeholder="+52 123 456 7890" autocomplete="tel" maxlength="15" />
-        </div>
-        <span class="error-msg" id="phone-err">Ingresa un número de teléfono válido (10 dígitos mín.).</span>
-      </div>
-
-      <!-- 4. Fecha de nacimiento -->
-      <div class="form-group">
-        <label for="birthdate">Fecha de nacimiento</label>
-        <div class="input-wrapper">
-          <span class="input-icon">🎂</span>
-          <input type="date" id="birthdate" name="birthdate" autocomplete="bday" />
-        </div>
-        <span class="error-msg" id="birthdate-err">Debes ser mayor de 18 años para registrarte.</span>
-      </div>
-
-      <!-- 5. Contraseña -->
-      <div class="form-group">
-        <label for="password">Contraseña</label>
-        <div class="input-wrapper">
-          <span class="input-icon">🔒</span>
-          <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" />
-          <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar contraseña">👁️</button>
-        </div>
-        <div class="strength-bar-wrap" id="strengthWrap">
-          <div class="strength-bar-track">
-            <div class="strength-bar-fill" id="strengthFill"></div>
-          </div>
-          <div class="strength-label" id="strengthLabel"></div>
-        </div>
-        <span class="error-msg" id="password-err">La contraseña debe tener al menos 8 caracteres.</span>
-      </div>
-
-      <button type="submit" class="btn-submit" id="btnSubmit">
-        <span id="btnText">Crear cuenta</span>
-        <div class="spinner" id="spinner"></div>
-      </button>
-
-    </form>
-
-    <div class="divider">o</div>
-    <p class="login-link">¿Ya tienes cuenta? <a href="#">Inicia sesión</a></p>
+<div class="card">
+  <div class="success" id="ok">
+    <div class="icon">🎉</div>
+    <h2>¡Registro exitoso!</h2>
+    <p>Tu cuenta ha sido creada con los 20 datos correctamente.</p>
+    <button class="btn-reset" onclick="location.reload()">Nuevo registro</button>
   </div>
 
-  <script>
-    // ─── Utilidades ───────────────────────────────────────────────
-    const $ = id => document.getElementById(id);
+  <div class="header">
+    <div class="logo">✨</div>
+    <h1>Crear cuenta</h1>
+    <p class="sub">Completa los 20 campos en 4 pasos</p>
+  </div>
 
-    function showError(fieldId, show) {
-      const input = $(fieldId);
-      const err   = $(`${fieldId}-err`);
-      if (!input || !err) return;
-      if (show) {
-        input.classList.add('error');
-        input.classList.remove('valid');
-        err.classList.add('visible');
-      } else {
-        input.classList.remove('error');
-        input.classList.add('valid');
-        err.classList.remove('visible');
-      }
-    }
+  <div class="progress">
+    <div class="step active" id="s1"></div>
+    <div class="step" id="s2"></div>
+    <div class="step" id="s3"></div>
+    <div class="step" id="s4"></div>
+  </div>
 
-    // ─── Validaciones ────────────────────────────────────────────
-    function validateFullName() {
-      const val = $('fullName').value.trim();
-      const ok  = val.length >= 3 && /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'-]+$/.test(val);
-      showError('fullName', !ok);
-      return ok;
-    }
+  <form id="form" novalidate>
 
-    function validateEmail() {
-      const val = $('email').value.trim();
-      const ok  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-      showError('email', !ok);
-      return ok;
-    }
+    <!-- PASO 1: Datos personales -->
+    <div class="page active" id="p1">
+      <div class="step-label">Paso 1 de 4 — Datos Personales</div>
+      <div class="row">
+        <div class="fg">
+          <label for="f1">1. Nombre completo</label>
+          <div class="iw"><span class="ic">👤</span><input id="f1" placeholder="María García López" data-v="len3"></div>
+          <span class="err-msg" id="e1">Mínimo 3 caracteres.</span>
+        </div>
+        <div class="fg">
+          <label for="f2">2. Correo electrónico</label>
+          <div class="iw"><span class="ic">📧</span><input type="email" id="f2" placeholder="correo@ejemplo.com" data-v="email"></div>
+          <span class="err-msg" id="e2">Correo inválido.</span>
+        </div>
+        <div class="fg">
+          <label for="f3">3. Teléfono</label>
+          <div class="iw"><span class="ic">📱</span><input type="tel" id="f3" placeholder="+52 123 456 7890" maxlength="15" data-v="phone"></div>
+          <span class="err-msg" id="e3">Mínimo 10 dígitos.</span>
+        </div>
+        <div class="fg">
+          <label for="f4">4. Fecha de nacimiento</label>
+          <div class="iw"><span class="ic">🎂</span><input type="date" id="f4" data-v="age18"></div>
+          <span class="err-msg" id="e4">Debes ser mayor de 18 años.</span>
+        </div>
+        <div class="fg">
+          <label for="f5">5. Género</label>
+          <div class="iw"><span class="ic">⚧</span>
+            <select id="f5" data-v="req">
+              <option value="">Selecciona…</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>No binario</option>
+              <option>Prefiero no decir</option>
+            </select>
+          </div>
+          <span class="err-msg" id="e5">Selecciona una opción.</span>
+        </div>
+      </div>
+    </div>
 
-    function validatePhone() {
-      const digits = $('phone').value.replace(/\D/g, '');
-      const ok = digits.length >= 10;
-      showError('phone', !ok);
-      return ok;
-    }
+    <!-- PASO 2: Identificación -->
+    <div class="page" id="p2">
+      <div class="step-label">Paso 2 de 4 — Identificación y Seguridad</div>
+      <div class="row">
+        <div class="fg">
+          <label for="f6">6. CURP</label>
+          <div class="iw"><span class="ic">🆔</span><input id="f6" placeholder="18 caracteres" maxlength="18" data-v="curp"></div>
+          <span class="err-msg" id="e6">CURP debe tener 18 caracteres.</span>
+        </div>
+        <div class="fg">
+          <label for="f7">7. RFC</label>
+          <div class="iw"><span class="ic">📋</span><input id="f7" placeholder="12 o 13 caracteres" maxlength="13" data-v="rfc"></div>
+          <span class="err-msg" id="e7">RFC: 12 o 13 caracteres.</span>
+        </div>
+        <div class="fg">
+          <label for="f8">8. Nacionalidad</label>
+          <div class="iw"><span class="ic">🌍</span><input id="f8" placeholder="Mexicana" data-v="len2"></div>
+          <span class="err-msg" id="e8">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f9">9. Contraseña</label>
+          <div class="iw"><span class="ic">🔒</span><input type="password" id="f9" placeholder="Mín. 8 caracteres" data-v="pw">
+          <button type="button" class="toggle-pw" onclick="togglePw('f9',this)">👁️</button></div>
+          <span class="err-msg" id="e9">Mínimo 8 caracteres.</span>
+        </div>
+        <div class="fg">
+          <label for="f10">10. Confirmar contraseña</label>
+          <div class="iw"><span class="ic">🔒</span><input type="password" id="f10" placeholder="Repite la contraseña" data-v="pwc">
+          <button type="button" class="toggle-pw" onclick="togglePw('f10',this)">👁️</button></div>
+          <span class="err-msg" id="e10">Las contraseñas no coinciden.</span>
+        </div>
+      </div>
+    </div>
 
-    function validateBirthdate() {
-      const val = $('birthdate').value;
-      if (!val) { showError('birthdate', true); return false; }
-      const today   = new Date();
-      const birth   = new Date(val);
-      const age     = today.getFullYear() - birth.getFullYear()
-                    - (today < new Date(today.getFullYear(), birth.getMonth(), birth.getDate()) ? 1 : 0);
-      const ok = age >= 18;
-      showError('birthdate', !ok);
-      return ok;
-    }
+    <!-- PASO 3: Dirección -->
+    <div class="page" id="p3">
+      <div class="step-label">Paso 3 de 4 — Dirección</div>
+      <div class="row">
+        <div class="fg full">
+          <label for="f11">11. Calle y número</label>
+          <div class="iw"><span class="ic">🏠</span><input id="f11" placeholder="Av. Reforma 123" data-v="len3"></div>
+          <span class="err-msg" id="e11">Campo requerido (mín. 3 caracteres).</span>
+        </div>
+        <div class="fg">
+          <label for="f12">12. Colonia</label>
+          <div class="iw"><span class="ic">📍</span><input id="f12" placeholder="Centro" data-v="len2"></div>
+          <span class="err-msg" id="e12">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f13">13. Ciudad</label>
+          <div class="iw"><span class="ic">🏙️</span><input id="f13" placeholder="Ciudad de México" data-v="len2"></div>
+          <span class="err-msg" id="e13">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f14">14. Estado</label>
+          <div class="iw"><span class="ic">🗺️</span><input id="f14" placeholder="CDMX" data-v="len2"></div>
+          <span class="err-msg" id="e14">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f15">15. Código postal</label>
+          <div class="iw"><span class="ic">✉️</span><input id="f15" placeholder="06600" maxlength="5" data-v="cp"></div>
+          <span class="err-msg" id="e15">Código postal de 5 dígitos.</span>
+        </div>
+      </div>
+    </div>
 
-    function validatePassword() {
-      const val = $('password').value;
-      const ok  = val.length >= 8;
-      showError('password', !ok);
-      return ok;
-    }
+    <!-- PASO 4: Datos adicionales -->
+    <div class="page" id="p4">
+      <div class="step-label">Paso 4 de 4 — Datos Adicionales</div>
+      <div class="row">
+        <div class="fg">
+          <label for="f16">16. Ocupación</label>
+          <div class="iw"><span class="ic">💼</span><input id="f16" placeholder="Ingeniero, Estudiante…" data-v="len2"></div>
+          <span class="err-msg" id="e16">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f17">17. Empresa / Institución</label>
+          <div class="iw"><span class="ic">🏢</span><input id="f17" placeholder="Nombre de empresa" data-v="len2"></div>
+          <span class="err-msg" id="e17">Campo requerido.</span>
+        </div>
+        <div class="fg">
+          <label for="f18">18. Nivel de estudios</label>
+          <div class="iw"><span class="ic">🎓</span>
+            <select id="f18" data-v="req">
+              <option value="">Selecciona…</option>
+              <option>Primaria</option>
+              <option>Secundaria</option>
+              <option>Preparatoria</option>
+              <option>Licenciatura</option>
+              <option>Maestría</option>
+              <option>Doctorado</option>
+            </select>
+          </div>
+          <span class="err-msg" id="e18">Selecciona una opción.</span>
+        </div>
+        <div class="fg">
+          <label for="f19">19. Contacto de emergencia</label>
+          <div class="iw"><span class="ic">🆘</span><input id="f19" placeholder="Nombre del contacto" data-v="len3"></div>
+          <span class="err-msg" id="e19">Mínimo 3 caracteres.</span>
+        </div>
+        <div class="fg">
+          <label for="f20">20. Tel. de emergencia</label>
+          <div class="iw"><span class="ic">📞</span><input type="tel" id="f20" placeholder="+52 987 654 3210" maxlength="15" data-v="phone"></div>
+          <span class="err-msg" id="e20">Mínimo 10 dígitos.</span>
+        </div>
+      </div>
+    </div>
 
-    // ─── Fortaleza de contraseña ─────────────────────────────────
-    function passwordStrength(pwd) {
-      let score = 0;
-      if (pwd.length >= 8)  score++;
-      if (pwd.length >= 12) score++;
-      if (/[A-Z]/.test(pwd)) score++;
-      if (/[0-9]/.test(pwd)) score++;
-      if (/[^A-Za-z0-9]/.test(pwd)) score++;
-      return score;
-    }
+    <div class="btns">
+      <button type="button" class="btn btn-prev" id="prevBtn" style="display:none" onclick="go(-1)">← Anterior</button>
+      <button type="button" class="btn btn-next" id="nextBtn" onclick="go(1)">Siguiente →</button>
+      <button type="submit" class="btn btn-submit" id="subBtn" style="display:none">
+        <span id="subTxt">Registrarme</span>
+        <div class="spinner" id="spin"></div>
+      </button>
+    </div>
+  </form>
+</div>
 
-    $('password').addEventListener('input', function () {
-      const wrap = $('strengthWrap');
-      const fill = $('strengthFill');
-      const lbl  = $('strengthLabel');
-      const val  = this.value;
+<script>
+let cur=0;const pages=4;
+const $=id=>document.getElementById(id);
 
-      if (val.length === 0) {
-        wrap.classList.remove('visible');
-        return;
-      }
-      wrap.classList.add('visible');
+function go(dir){
+  if(dir===1&&!validatePage(cur))return;
+  cur+=dir;
+  for(let i=0;i<pages;i++){
+    $('p'+(i+1)).classList.toggle('active',i===cur);
+    $('s'+(i+1)).classList.toggle('active',i<=cur);
+  }
+  $('prevBtn').style.display=cur===0?'none':'block';
+  $('nextBtn').style.display=cur===pages-1?'none':'block';
+  $('subBtn').style.display=cur===pages-1?'block':'none';
+}
 
-      const score = passwordStrength(val);
-      const pct   = (score / 5) * 100;
+function togglePw(id,btn){
+  const i=$(id);
+  if(i.type==='password'){i.type='text';btn.textContent='🙈'}
+  else{i.type='password';btn.textContent='👁️'}
+}
 
-      const levels = [
-        { color: '#ff4d6d', label: 'Muy débil' },
-        { color: '#ff8c42', label: 'Débil' },
-        { color: '#ffd166', label: 'Moderada' },
-        { color: '#06d6a0', label: 'Fuerte' },
-        { color: '#4fffb0', label: '¡Muy fuerte! 🔥' },
-      ];
+const V={
+  len2:v=>v.trim().length>=2,
+  len3:v=>v.trim().length>=3,
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  phone:v=>v.replace(/\D/g,'').length>=10,
+  age18:v=>{if(!v)return false;const b=new Date(v),t=new Date();return(t.getFullYear()-b.getFullYear()-(t<new Date(t.getFullYear(),b.getMonth(),b.getDate())?1:0))>=18},
+  req:v=>v!=='',
+  curp:v=>v.trim().length===18,
+  rfc:v=>{const l=v.trim().length;return l===12||l===13},
+  pw:v=>v.length>=8,
+  pwc:v=>v===$('f9').value&&v.length>0,
+  cp:v=>/^\d{5}$/.test(v.trim())
+};
 
-      const lvl = levels[Math.max(0, score - 1)] || levels[0];
-      fill.style.width = pct + '%';
-      fill.style.background = lvl.color;
-      lbl.textContent = `Fortaleza: ${lvl.label}`;
-    });
+function validateField(n){
+  const el=$('f'+n),err=$('e'+n);
+  const rule=el.dataset.v;
+  const ok=V[rule](el.value);
+  el.classList.toggle('error',!ok);
+  err.classList.toggle('v',!ok);
+  return ok;
+}
 
-    // ─── Toggle contraseña ───────────────────────────────────────
-    $('togglePassword').addEventListener('click', function () {
-      const input = $('password');
-      if (input.type === 'password') {
-        input.type = 'text';
-        this.textContent = '🙈';
-      } else {
-        input.type = 'password';
-        this.textContent = '👁️';
-      }
-    });
+function validatePage(p){
+  const start=p*5+1,end=start+5;
+  let ok=true;
+  for(let i=start;i<end;i++)if(!validateField(i))ok=false;
+  return ok;
+}
 
-    // ─── Validación en tiempo real ───────────────────────────────
-    $('fullName').addEventListener('blur',     validateFullName);
-    $('email').addEventListener('blur',        validateEmail);
-    $('phone').addEventListener('blur',        validatePhone);
-    $('birthdate').addEventListener('change',  validateBirthdate);
-    $('password').addEventListener('blur',     validatePassword);
+for(let i=1;i<=20;i++){
+  $('f'+i).addEventListener('blur',()=>validateField(i));
+}
 
-    // Solo números y signos en teléfono
-    $('phone').addEventListener('input', function () {
-      this.value = this.value.replace(/[^0-9+\s\-()]/g, '');
-    });
+['f3','f20'].forEach(id=>{
+  $(id).addEventListener('input',function(){this.value=this.value.replace(/[^0-9+\s\-()]/g,'')});
+});
 
-    // ─── Envío del formulario ────────────────────────────────────
-    $('registerForm').addEventListener('submit', function (e) {
-      e.preventDefault();
+['f6','f7'].forEach(id=>{
+  $(id).addEventListener('input',function(){this.value=this.value.toUpperCase()});
+});
 
-      const ok = [
-        validateFullName(),
-        validateEmail(),
-        validatePhone(),
-        validateBirthdate(),
-        validatePassword(),
-      ].every(Boolean);
+$('f4').setAttribute('max',new Date().toISOString().split('T')[0]);
 
-      if (!ok) {
-        const firstErr = this.querySelector('input.error');
-        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-
-      // Simula carga
-      const btn     = $('btnSubmit');
-      const btnText = $('btnText');
-      const spinner = $('spinner');
-
-      btn.disabled = true;
-      btnText.style.display = 'none';
-      spinner.style.display = 'block';
-
-      setTimeout(() => {
-        spinner.style.display = 'none';
-        btnText.style.display = 'block';
-        btn.disabled = false;
-        $('successOverlay').classList.add('visible');
-      }, 1800);
-    });
-
-    // ─── Reset ────────────────────────────────────────────────────
-    $('btnReset').addEventListener('click', function () {
-      $('registerForm').reset();
-      $('successOverlay').classList.remove('visible');
-      $('strengthWrap').classList.remove('visible');
-      document.querySelectorAll('input').forEach(i => {
-        i.classList.remove('error', 'valid');
-      });
-      document.querySelectorAll('.error-msg').forEach(e => {
-        e.classList.remove('visible');
-      });
-    });
-
-    // Fijar fecha máxima al día de hoy
-    $('birthdate').setAttribute('max', new Date().toISOString().split('T')[0]);
-  </script>
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validatePage(3))return;
+  const btn=$('subBtn'),txt=$('subTxt'),sp=$('spin');
+  btn.disabled=true;txt.style.display='none';sp.style.display='block';
+  setTimeout(()=>{
+    sp.style.display='none';txt.style.display='block';btn.disabled=false;
+    $('ok').classList.add('v');
+  },2000);
+});
+</script>
 </body>
 </html>
