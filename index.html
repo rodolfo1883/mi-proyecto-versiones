@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Usuario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-start: #0f0c29;
+      --bg-mid: #302b63;
+      --bg-end: #24243e;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.07);
+      --input-border: rgba(255, 255, 255, 0.15);
+      --input-focus: rgba(138, 99, 255, 0.8);
+      --accent: #8a63ff;
+      --accent-2: #ff63c3;
+      --text-primary: #f0eeff;
+      --text-secondary: rgba(220, 210, 255, 0.65);
+      --error: #ff6b8a;
+      --success: #4fffb0;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Blobs decorativos */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(138, 99, 255, 0.35), transparent 70%);
+      top: -100px;
+      left: -100px;
+    }
+    body::after {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 99, 195, 0.3), transparent 70%);
+      bottom: -80px;
+      right: -80px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.8rem 2.5rem;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      animation: fadeSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(32px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      margin-bottom: 1.1rem;
+      box-shadow: 0 4px 24px rgba(138, 99, 255, 0.45);
+      font-size: 1.8rem;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      margin-top: .35rem;
+      font-size: .9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: .45rem;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.05rem;
+      pointer-events: none;
+      opacity: .75;
+    }
+
+    input {
+      width: 100%;
+      padding: .82rem 1rem .82rem 2.7rem;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: .95rem;
+      transition: border-color .25s, box-shadow .25s, background .25s;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: rgba(200, 190, 240, 0.35);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: rgba(138, 99, 255, 0.08);
+      box-shadow: 0 0 0 3px rgba(138, 99, 255, 0.2);
+    }
+
+    input.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(255, 107, 138, 0.18);
+    }
+
+    input.valid {
+      border-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(79, 255, 176, 0.15);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      opacity: .6;
+      transition: opacity .2s;
+      color: var(--text-primary);
+    }
+    .toggle-password:hover { opacity: 1; }
+
+    .error-msg {
+      display: none;
+      font-size: .75rem;
+      color: var(--error);
+      margin-top: .35rem;
+      padding-left: .15rem;
+      animation: shake .35s ease;
+    }
+    .error-msg.visible { display: block; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-4px); }
+      75%       { transform: translateX(4px); }
+    }
+
+    /* Barra de fortaleza de contraseña */
+    .strength-bar-wrap {
+      margin-top: .5rem;
+      display: none;
+    }
+    .strength-bar-wrap.visible { display: block; }
+    .strength-bar-track {
+      height: 4px;
+      background: rgba(255,255,255,.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .strength-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width .4s ease, background .4s ease;
+    }
+    .strength-label {
+      font-size: .72rem;
+      margin-top: .3rem;
+      color: var(--text-secondary);
+    }
+
+    /* Botón */
+    .btn-submit {
+      width: 100%;
+      margin-top: .8rem;
+      padding: .95rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s, opacity .18s;
+      box-shadow: 0 4px 22px rgba(138, 99, 255, 0.45);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(138, 99, 255, 0.55);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .btn-submit::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .btn-submit:hover::after { opacity: 1; }
+
+    .btn-submit:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Spinner */
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Mensaje de éxito */
+    .success-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: rgba(15, 12, 41, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      animation: fadeSlideIn .5s ease both;
+    }
+    .success-overlay.visible { display: flex; }
+
+    .success-icon {
+      font-size: 4rem;
+      animation: popIn .5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+
+    .success-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .success-sub {
+      font-size: .9rem;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 280px;
+    }
+
+    .btn-reset {
+      margin-top: .5rem;
+      padding: .6rem 1.6rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-reset:hover {
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.35);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: .85rem;
+      color: var(--text-secondary);
+    }
+    .login-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color .2s;
+    }
+    .login-link a:hover { color: var(--accent-2); }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin: 1.5rem 0 1.2rem;
+      color: var(--text-secondary);
+      font-size: .78rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 2rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Overlay de éxito -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">¡Registro exitoso!</div>
+      <div class="success-sub">Tu cuenta ha sido creada correctamente. ¡Bienvenido!</div>
+      <button class="btn-reset" id="btnReset">Registrar otro usuario</button>
+    </div>
+
+    <div class="card-header">
+      <div class="logo">✨</div>
+      <h1>Crear cuenta</h1>
+      <p class="subtitle">Completa los datos para registrarte</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+
+      <!-- 1. Nombre completo -->
+      <div class="form-group">
+        <label for="fullName">Nombre completo</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="fullName" name="fullName" placeholder="Ej. María García López" autocomplete="name" />
+        </div>
+        <span class="error-msg" id="fullName-err">Por favor ingresa tu nombre completo (mín. 3 caracteres).</span>
+      </div>
+
+      <!-- 2. Correo electrónico -->
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📧</span>
+          <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" autocomplete="email" />
+        </div>
+        <span class="error-msg" id="email-err">Ingresa un correo electrónico válido.</span>
+      </div>
+
+      <!-- 3. Teléfono -->
+      <div class="form-group">
+        <label for="phone">Número de teléfono</label>
+        <div class="input-wrapper">
+          <span class="input-icon">📱</span>
+          <input type="tel" id="phone" name="phone" placeholder="+52 123 456 7890" autocomplete="tel" maxlength="15" />
+        </div>
+        <span class="error-msg" id="phone-err">Ingresa un número de teléfono válido (10 dígitos mín.).</span>
+      </div>
+
+      <!-- 4. Fecha de nacimiento -->
+      <div class="form-group">
+        <label for="birthdate">Fecha de nacimiento</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🎂</span>
+          <input type="date" id="birthdate" name="birthdate" autocomplete="bday" />
+        </div>
+        <span class="error-msg" id="birthdate-err">Debes ser mayor de 18 años para registrarte.</span>
+      </div>
+
+      <!-- 5. Contraseña -->
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" />
+          <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar contraseña">👁️</button>
+        </div>
+        <div class="strength-bar-wrap" id="strengthWrap">
+          <div class="strength-bar-track">
+            <div class="strength-bar-fill" id="strengthFill"></div>
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+        <span class="error-msg" id="password-err">La contraseña debe tener al menos 8 caracteres.</span>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        <span id="btnText">Crear cuenta</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+
+    </form>
+
+    <div class="divider">o</div>
+    <p class="login-link">¿Ya tienes cuenta? <a href="#">Inicia sesión</a></p>
+  </div>
+
+  <script>
+    // ─── Utilidades ───────────────────────────────────────────────
+    const $ = id => document.getElementById(id);
+
+    function showError(fieldId, show) {
+      const input = $(fieldId);
+      const err   = $(`${fieldId}-err`);
+      if (!input || !err) return;
+      if (show) {
+        input.classList.add('error');
+        input.classList.remove('valid');
+        err.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        input.classList.add('valid');
+        err.classList.remove('visible');
+      }
+    }
+
+    // ─── Validaciones ────────────────────────────────────────────
+    function validateFullName() {
+      const val = $('fullName').value.trim();
+      const ok  = val.length >= 3 && /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s'-]+$/.test(val);
+      showError('fullName', !ok);
+      return ok;
+    }
+
+    function validateEmail() {
+      const val = $('email').value.trim();
+      const ok  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      showError('email', !ok);
+      return ok;
+    }
+
+    function validatePhone() {
+      const digits = $('phone').value.replace(/\D/g, '');
+      const ok = digits.length >= 10;
+      showError('phone', !ok);
+      return ok;
+    }
+
+    function validateBirthdate() {
+      const val = $('birthdate').value;
+      if (!val) { showError('birthdate', true); return false; }
+      const today   = new Date();
+      const birth   = new Date(val);
+      const age     = today.getFullYear() - birth.getFullYear()
+                    - (today < new Date(today.getFullYear(), birth.getMonth(), birth.getDate()) ? 1 : 0);
+      const ok = age >= 18;
+      showError('birthdate', !ok);
+      return ok;
+    }
+
+    function validatePassword() {
+      const val = $('password').value;
+      const ok  = val.length >= 8;
+      showError('password', !ok);
+      return ok;
+    }
+
+    // ─── Fortaleza de contraseña ─────────────────────────────────
+    function passwordStrength(pwd) {
+      let score = 0;
+      if (pwd.length >= 8)  score++;
+      if (pwd.length >= 12) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[^A-Za-z0-9]/.test(pwd)) score++;
+      return score;
+    }
+
+    $('password').addEventListener('input', function () {
+      const wrap = $('strengthWrap');
+      const fill = $('strengthFill');
+      const lbl  = $('strengthLabel');
+      const val  = this.value;
+
+      if (val.length === 0) {
+        wrap.classList.remove('visible');
+        return;
+      }
+      wrap.classList.add('visible');
+
+      const score = passwordStrength(val);
+      const pct   = (score / 5) * 100;
+
+      const levels = [
+        { color: '#ff4d6d', label: 'Muy débil' },
+        { color: '#ff8c42', label: 'Débil' },
+        { color: '#ffd166', label: 'Moderada' },
+        { color: '#06d6a0', label: 'Fuerte' },
+        { color: '#4fffb0', label: '¡Muy fuerte! 🔥' },
+      ];
+
+      const lvl = levels[Math.max(0, score - 1)] || levels[0];
+      fill.style.width = pct + '%';
+      fill.style.background = lvl.color;
+      lbl.textContent = `Fortaleza: ${lvl.label}`;
+    });
+
+    // ─── Toggle contraseña ───────────────────────────────────────
+    $('togglePassword').addEventListener('click', function () {
+      const input = $('password');
+      if (input.type === 'password') {
+        input.type = 'text';
+        this.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        this.textContent = '👁️';
+      }
+    });
+
+    // ─── Validación en tiempo real ───────────────────────────────
+    $('fullName').addEventListener('blur',     validateFullName);
+    $('email').addEventListener('blur',        validateEmail);
+    $('phone').addEventListener('blur',        validatePhone);
+    $('birthdate').addEventListener('change',  validateBirthdate);
+    $('password').addEventListener('blur',     validatePassword);
+
+    // Solo números y signos en teléfono
+    $('phone').addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9+\s\-()]/g, '');
+    });
+
+    // ─── Envío del formulario ────────────────────────────────────
+    $('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const ok = [
+        validateFullName(),
+        validateEmail(),
+        validatePhone(),
+        validateBirthdate(),
+        validatePassword(),
+      ].every(Boolean);
+
+      if (!ok) {
+        const firstErr = this.querySelector('input.error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Simula carga
+      const btn     = $('btnSubmit');
+      const btnText = $('btnText');
+      const spinner = $('spinner');
+
+      btn.disabled = true;
+      btnText.style.display = 'none';
+      spinner.style.display = 'block';
+
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        btnText.style.display = 'block';
+        btn.disabled = false;
+        $('successOverlay').classList.add('visible');
+      }, 1800);
+    });
+
+    // ─── Reset ────────────────────────────────────────────────────
+    $('btnReset').addEventListener('click', function () {
+      $('registerForm').reset();
+      $('successOverlay').classList.remove('visible');
+      $('strengthWrap').classList.remove('visible');
+      document.querySelectorAll('input').forEach(i => {
+        i.classList.remove('error', 'valid');
+      });
+      document.querySelectorAll('.error-msg').forEach(e => {
+        e.classList.remove('visible');
+      });
+    });
+
+    // Fijar fecha máxima al día de hoy
+    $('birthdate').setAttribute('max', new Date().toISOString().split('T')[0]);
+  </script>
+</body>
+</html>
