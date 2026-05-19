@@ -1,69 +1,203 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Registro Completo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro Completo - 20 Campos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--bg1:#0f0c29;--bg2:#302b63;--bg3:#24243e;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--inp-bg:rgba(255,255,255,.07);--inp-border:rgba(255,255,255,.15);--accent:#8a63ff;--accent2:#ff63c3;--txt:#f0eeff;--txt2:rgba(220,210,255,.65);--err:#ff6b8a;--ok:#4fffb0;--r:10px}
-    body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));padding:2rem 1rem;position:relative;overflow-x:hidden}
-    body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none}
-    body::before{width:420px;height:420px;background:radial-gradient(circle,rgba(138,99,255,.35),transparent 70%);top:-100px;left:-100px}
-    body::after{width:380px;height:380px;background:radial-gradient(circle,rgba(255,99,195,.3),transparent 70%);bottom:-80px;right:-80px}
-    .card{position:relative;z-index:1;width:100%;max-width:560px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem 2.2rem;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 32px rgba(0,0,0,.45);animation:fadeIn .6s ease both}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-    .header{text-align:center;margin-bottom:1.8rem}
-    .logo{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:.8rem;box-shadow:0 4px 20px rgba(138,99,255,.45);font-size:1.6rem}
-    h1{font-size:1.5rem;font-weight:700;color:var(--txt)}
-    .sub{margin-top:.3rem;font-size:.85rem;color:var(--txt2)}
-    .progress{display:flex;gap:.5rem;margin-bottom:2rem}
-    .progress .step{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.1);transition:background .4s}
-    .progress .step.active{background:linear-gradient(90deg,var(--accent),var(--accent2))}
-    .step-label{text-align:center;font-size:.75rem;color:var(--txt2);margin-bottom:1.2rem;font-weight:500}
-    .page{display:none;animation:slideIn .35s ease both}
-    .page.active{display:block}
-    @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
-    .row .full{grid-column:1/-1}
-    .fg{margin-bottom:1.1rem}
-    label{display:block;font-size:.72rem;font-weight:600;color:var(--txt2);margin-bottom:.35rem;letter-spacing:.4px;text-transform:uppercase}
-    .iw{position:relative}
-    .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;opacity:.7}
-    input,select,textarea{width:100%;padding:.75rem .9rem .75rem 2.4rem;background:var(--inp-bg);border:1px solid var(--inp-border);border-radius:var(--r);color:var(--txt);font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:border .25s,box-shadow .25s,background .25s}
-    select{padding-left:2.4rem;appearance:none;cursor:pointer}
-    textarea{resize:vertical;min-height:70px;padding-left:2.4rem}
-    input::placeholder,textarea::placeholder{color:rgba(200,190,240,.35)}
-    input:focus,select:focus,textarea:focus{border-color:var(--accent);background:rgba(138,99,255,.08);box-shadow:0 0 0 3px rgba(138,99,255,.2)}
-    input.error,select.error{border-color:var(--err);box-shadow:0 0 0 3px rgba(255,107,138,.18)}
-    .err-msg{display:none;font-size:.7rem;color:var(--err);margin-top:.3rem}
-    .err-msg.v{display:block;animation:shake .3s ease}
-    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-    .btns{display:flex;gap:.8rem;margin-top:1.2rem}
-    .btn{flex:1;padding:.8rem;border:none;border-radius:var(--r);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
-    .btn-prev{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--border)}
-    .btn-prev:hover{background:rgba(255,255,255,.13)}
-    .btn-next,.btn-submit{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 18px rgba(138,99,255,.4)}
-    .btn-next:hover,.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(138,99,255,.5)}
-    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-    .spinner{display:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;margin:0 auto}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .success{display:none;position:absolute;inset:0;border-radius:24px;background:rgba(15,12,41,.94);backdrop-filter:blur(10px);z-index:10;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;animation:fadeIn .5s ease both}
-    .success.v{display:flex}
-    .success .icon{font-size:3.5rem;animation:pop .5s cubic-bezier(.22,1,.36,1) both}
-    @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-    .success h2{font-size:1.4rem;color:var(--ok);font-weight:700}
-    .success p{font-size:.85rem;color:var(--txt2);text-align:center;max-width:280px}
-    .btn-reset{margin-top:.5rem;padding:.55rem 1.4rem;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;color:var(--txt);font-family:'Inter',sans-serif;font-size:.82rem;cursor:pointer;transition:background .2s}
-    .btn-reset:hover{background:rgba(255,255,255,.07)}
-    .toggle-pw{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:.9rem;opacity:.6;color:var(--txt)}
-    .toggle-pw:hover{opacity:1}
-    @media(max-width:520px){.card{padding:1.8rem 1.2rem}.row{grid-template-columns:1fr}}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e;
+      --card: rgba(255,255,255,.06); --border: rgba(255,255,255,.12);
+      --inp-bg: rgba(255,255,255,.07); --inp-border: rgba(255,255,255,.15);
+      --accent: #8a63ff; --accent2: #ff63c3;
+      --txt: #f0eeff; --txt2: rgba(220,210,255,.65);
+      --err: #ff6b8a; --ok: #4fffb0; --r: 10px;
+    }
+    body {
+      font-family: 'Inter', sans-serif; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      padding: 2rem 1rem; position: relative; overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ''; position: fixed; border-radius: 50%;
+      filter: blur(80px); z-index: 0; pointer-events: none;
+    }
+    body::before {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(138,99,255,.35), transparent 70%);
+      top: -100px; left: -100px;
+    }
+    body::after {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(255,99,195,.3), transparent 70%);
+      bottom: -80px; right: -80px;
+    }
+    .card {
+      position: relative; z-index: 1; width: 100%; max-width: 560px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2.5rem 2.2rem;
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.45);
+      animation: fadeIn .6s ease both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header { text-align: center; margin-bottom: 1.8rem; }
+    .logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      margin-bottom: .8rem; box-shadow: 0 4px 20px rgba(138,99,255,.45);
+      font-size: 1.6rem;
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; color: var(--txt); }
+    .sub { margin-top: .3rem; font-size: .85rem; color: var(--txt2); }
+
+    /* Barra de progreso */
+    .progress { display: flex; gap: .5rem; margin-bottom: 2rem; }
+    .progress .step {
+      flex: 1; height: 4px; border-radius: 99px;
+      background: rgba(255,255,255,.1); transition: background .4s;
+    }
+    .progress .step.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .step-label {
+      text-align: center; font-size: .75rem; color: var(--txt2);
+      margin-bottom: 1.2rem; font-weight: 500;
+    }
+
+    /* Páginas del formulario */
+    .page { display: none; animation: slideIn .35s ease both; }
+    .page.active { display: block; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Grid de campos */
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .row .full { grid-column: 1 / -1; }
+    .fg { margin-bottom: 1.1rem; }
+
+    /* Labels */
+    label {
+      display: block; font-size: .72rem; font-weight: 600;
+      color: var(--txt2); margin-bottom: .35rem;
+      letter-spacing: .4px; text-transform: uppercase;
+    }
+
+    /* Input wrapper e iconos */
+    .iw { position: relative; }
+    .ic {
+      position: absolute; left: 12px; top: 50%;
+      transform: translateY(-50%); font-size: .95rem;
+      pointer-events: none; opacity: .7;
+    }
+
+    /* Inputs y selects */
+    input, select {
+      width: 100%; padding: .75rem .9rem .75rem 2.4rem;
+      background: var(--inp-bg); border: 1px solid var(--inp-border);
+      border-radius: var(--r); color: var(--txt);
+      font-family: 'Inter', sans-serif; font-size: .88rem;
+      outline: none; transition: border .25s, box-shadow .25s, background .25s;
+    }
+    select { padding-left: 2.4rem; appearance: none; cursor: pointer; }
+    input::placeholder { color: rgba(200,190,240,.35); }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      background: rgba(138,99,255,.08);
+      box-shadow: 0 0 0 3px rgba(138,99,255,.2);
+    }
+    input.error, select.error {
+      border-color: var(--err);
+      box-shadow: 0 0 0 3px rgba(255,107,138,.18);
+    }
+
+    /* Mensajes de error */
+    .err-msg { display: none; font-size: .7rem; color: var(--err); margin-top: .3rem; }
+    .err-msg.v { display: block; animation: shake .3s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    /* Botones de navegación */
+    .btns { display: flex; gap: .8rem; margin-top: 1.2rem; }
+    .btn {
+      flex: 1; padding: .8rem; border: none; border-radius: var(--r);
+      font-family: 'Inter', sans-serif; font-size: .9rem;
+      font-weight: 600; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-prev {
+      background: rgba(255,255,255,.08); color: var(--txt);
+      border: 1px solid var(--border);
+    }
+    .btn-prev:hover { background: rgba(255,255,255,.13); }
+    .btn-next, .btn-submit {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; box-shadow: 0 4px 18px rgba(138,99,255,.4);
+    }
+    .btn-next:hover, .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(138,99,255,.5);
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    /* Spinner */
+    .spinner {
+      display: none; width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin .6s linear infinite; margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Overlay de éxito */
+    .success {
+      display: none; position: absolute; inset: 0; border-radius: 24px;
+      background: rgba(15,12,41,.94); backdrop-filter: blur(10px);
+      z-index: 10; flex-direction: column; align-items: center;
+      justify-content: center; gap: .8rem; animation: fadeIn .5s ease both;
+    }
+    .success.v { display: flex; }
+    .success .icon { font-size: 3.5rem; animation: pop .5s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    .success h2 { font-size: 1.4rem; color: var(--ok); font-weight: 700; }
+    .success p { font-size: .85rem; color: var(--txt2); text-align: center; max-width: 280px; }
+    .btn-reset {
+      margin-top: .5rem; padding: .55rem 1.4rem; background: transparent;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
+      color: var(--txt); font-family: 'Inter', sans-serif;
+      font-size: .82rem; cursor: pointer; transition: background .2s;
+    }
+    .btn-reset:hover { background: rgba(255,255,255,.07); }
+
+    /* Toggle contraseña */
+    .toggle-pw {
+      position: absolute; right: 10px; top: 50%;
+      transform: translateY(-50%); background: none; border: none;
+      cursor: pointer; font-size: .9rem; opacity: .6; color: var(--txt);
+    }
+    .toggle-pw:hover { opacity: 1; }
+
+    @media (max-width: 520px) {
+      .card { padding: 1.8rem 1.2rem; }
+      .row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 <div class="card">
+
+  <!-- Overlay de éxito -->
   <div class="success" id="ok">
     <div class="icon">🎉</div>
     <h2>¡Registro exitoso!</h2>
@@ -77,6 +211,7 @@
     <p class="sub">Completa los 20 campos en 4 pasos</p>
   </div>
 
+  <!-- Barra de progreso -->
   <div class="progress">
     <div class="step active" id="s1"></div>
     <div class="step" id="s2"></div>
@@ -86,28 +221,36 @@
 
   <form id="form" novalidate>
 
-    <!-- PASO 1: Datos personales -->
+    <!-- ════════ PASO 1: Datos Personales (campos 1-5) ════════ -->
     <div class="page active" id="p1">
       <div class="step-label">Paso 1 de 4 — Datos Personales</div>
       <div class="row">
         <div class="fg">
           <label for="f1">1. Nombre completo</label>
-          <div class="iw"><span class="ic">👤</span><input id="f1" placeholder="María García López" data-v="len3"></div>
+          <div class="iw"><span class="ic">👤</span>
+            <input id="f1" placeholder="María García López" data-v="len3">
+          </div>
           <span class="err-msg" id="e1">Mínimo 3 caracteres.</span>
         </div>
         <div class="fg">
           <label for="f2">2. Correo electrónico</label>
-          <div class="iw"><span class="ic">📧</span><input type="email" id="f2" placeholder="correo@ejemplo.com" data-v="email"></div>
+          <div class="iw"><span class="ic">📧</span>
+            <input type="email" id="f2" placeholder="correo@ejemplo.com" data-v="email">
+          </div>
           <span class="err-msg" id="e2">Correo inválido.</span>
         </div>
         <div class="fg">
           <label for="f3">3. Teléfono</label>
-          <div class="iw"><span class="ic">📱</span><input type="tel" id="f3" placeholder="+52 123 456 7890" maxlength="15" data-v="phone"></div>
+          <div class="iw"><span class="ic">📱</span>
+            <input type="tel" id="f3" placeholder="+52 123 456 7890" maxlength="15" data-v="phone">
+          </div>
           <span class="err-msg" id="e3">Mínimo 10 dígitos.</span>
         </div>
         <div class="fg">
           <label for="f4">4. Fecha de nacimiento</label>
-          <div class="iw"><span class="ic">🎂</span><input type="date" id="f4" data-v="age18"></div>
+          <div class="iw"><span class="ic">🎂</span>
+            <input type="date" id="f4" data-v="age18">
+          </div>
           <span class="err-msg" id="e4">Debes ser mayor de 18 años.</span>
         </div>
         <div class="fg">
@@ -126,84 +269,108 @@
       </div>
     </div>
 
-    <!-- PASO 2: Identificación -->
+    <!-- ════════ PASO 2: Identificación y Seguridad (campos 6-10) ════════ -->
     <div class="page" id="p2">
       <div class="step-label">Paso 2 de 4 — Identificación y Seguridad</div>
       <div class="row">
         <div class="fg">
           <label for="f6">6. CURP</label>
-          <div class="iw"><span class="ic">🆔</span><input id="f6" placeholder="18 caracteres" maxlength="18" data-v="curp"></div>
+          <div class="iw"><span class="ic">🆔</span>
+            <input id="f6" placeholder="18 caracteres" maxlength="18" data-v="curp">
+          </div>
           <span class="err-msg" id="e6">CURP debe tener 18 caracteres.</span>
         </div>
         <div class="fg">
           <label for="f7">7. RFC</label>
-          <div class="iw"><span class="ic">📋</span><input id="f7" placeholder="12 o 13 caracteres" maxlength="13" data-v="rfc"></div>
+          <div class="iw"><span class="ic">📋</span>
+            <input id="f7" placeholder="12 o 13 caracteres" maxlength="13" data-v="rfc">
+          </div>
           <span class="err-msg" id="e7">RFC: 12 o 13 caracteres.</span>
         </div>
         <div class="fg">
           <label for="f8">8. Nacionalidad</label>
-          <div class="iw"><span class="ic">🌍</span><input id="f8" placeholder="Mexicana" data-v="len2"></div>
+          <div class="iw"><span class="ic">🌍</span>
+            <input id="f8" placeholder="Mexicana" data-v="len2">
+          </div>
           <span class="err-msg" id="e8">Campo requerido.</span>
         </div>
         <div class="fg">
           <label for="f9">9. Contraseña</label>
-          <div class="iw"><span class="ic">🔒</span><input type="password" id="f9" placeholder="Mín. 8 caracteres" data-v="pw">
-          <button type="button" class="toggle-pw" onclick="togglePw('f9',this)">👁️</button></div>
+          <div class="iw"><span class="ic">🔒</span>
+            <input type="password" id="f9" placeholder="Mín. 8 caracteres" data-v="pw">
+            <button type="button" class="toggle-pw" onclick="togglePw('f9',this)">👁️</button>
+          </div>
           <span class="err-msg" id="e9">Mínimo 8 caracteres.</span>
         </div>
         <div class="fg">
           <label for="f10">10. Confirmar contraseña</label>
-          <div class="iw"><span class="ic">🔒</span><input type="password" id="f10" placeholder="Repite la contraseña" data-v="pwc">
-          <button type="button" class="toggle-pw" onclick="togglePw('f10',this)">👁️</button></div>
+          <div class="iw"><span class="ic">🔒</span>
+            <input type="password" id="f10" placeholder="Repite la contraseña" data-v="pwc">
+            <button type="button" class="toggle-pw" onclick="togglePw('f10',this)">👁️</button>
+          </div>
           <span class="err-msg" id="e10">Las contraseñas no coinciden.</span>
         </div>
       </div>
     </div>
 
-    <!-- PASO 3: Dirección -->
+    <!-- ════════ PASO 3: Dirección (campos 11-15) ════════ -->
     <div class="page" id="p3">
       <div class="step-label">Paso 3 de 4 — Dirección</div>
       <div class="row">
         <div class="fg full">
           <label for="f11">11. Calle y número</label>
-          <div class="iw"><span class="ic">🏠</span><input id="f11" placeholder="Av. Reforma 123" data-v="len3"></div>
+          <div class="iw"><span class="ic">🏠</span>
+            <input id="f11" placeholder="Av. Reforma 123" data-v="len3">
+          </div>
           <span class="err-msg" id="e11">Campo requerido (mín. 3 caracteres).</span>
         </div>
         <div class="fg">
           <label for="f12">12. Colonia</label>
-          <div class="iw"><span class="ic">📍</span><input id="f12" placeholder="Centro" data-v="len2"></div>
+          <div class="iw"><span class="ic">📍</span>
+            <input id="f12" placeholder="Centro" data-v="len2">
+          </div>
           <span class="err-msg" id="e12">Campo requerido.</span>
         </div>
         <div class="fg">
           <label for="f13">13. Ciudad</label>
-          <div class="iw"><span class="ic">🏙️</span><input id="f13" placeholder="Ciudad de México" data-v="len2"></div>
+          <div class="iw"><span class="ic">🏙️</span>
+            <input id="f13" placeholder="Ciudad de México" data-v="len2">
+          </div>
           <span class="err-msg" id="e13">Campo requerido.</span>
         </div>
         <div class="fg">
           <label for="f14">14. Estado</label>
-          <div class="iw"><span class="ic">🗺️</span><input id="f14" placeholder="CDMX" data-v="len2"></div>
+          <div class="iw"><span class="ic">🗺️</span>
+            <input id="f14" placeholder="CDMX" data-v="len2">
+          </div>
           <span class="err-msg" id="e14">Campo requerido.</span>
         </div>
         <div class="fg">
           <label for="f15">15. Código postal</label>
-          <div class="iw"><span class="ic">✉️</span><input id="f15" placeholder="06600" maxlength="5" data-v="cp"></div>
+          <div class="iw"><span class="ic">✉️</span>
+            <input id="f15" placeholder="06600" maxlength="5" data-v="cp">
+          </div>
           <span class="err-msg" id="e15">Código postal de 5 dígitos.</span>
         </div>
       </div>
     </div>
 
-    <!-- PASO 4: Datos adicionales -->
+    <!-- ════════ PASO 4: Datos Adicionales (campos 16-20) ════════ -->
     <div class="page" id="p4">
       <div class="step-label">Paso 4 de 4 — Datos Adicionales</div>
       <div class="row">
         <div class="fg">
           <label for="f16">16. Ocupación</label>
-          <div class="iw"><span class="ic">💼</span><input id="f16" placeholder="Ingeniero, Estudiante…" data-v="len2"></div>
+          <div class="iw"><span class="ic">💼</span>
+            <input id="f16" placeholder="Ingeniero, Estudiante…" data-v="len2">
+          </div>
           <span class="err-msg" id="e16">Campo requerido.</span>
         </div>
         <div class="fg">
           <label for="f17">17. Empresa / Institución</label>
-          <div class="iw"><span class="ic">🏢</span><input id="f17" placeholder="Nombre de empresa" data-v="len2"></div>
+          <div class="iw"><span class="ic">🏢</span>
+            <input id="f17" placeholder="Nombre de empresa" data-v="len2">
+          </div>
           <span class="err-msg" id="e17">Campo requerido.</span>
         </div>
         <div class="fg">
@@ -223,17 +390,22 @@
         </div>
         <div class="fg">
           <label for="f19">19. Contacto de emergencia</label>
-          <div class="iw"><span class="ic">🆘</span><input id="f19" placeholder="Nombre del contacto" data-v="len3"></div>
+          <div class="iw"><span class="ic">🆘</span>
+            <input id="f19" placeholder="Nombre del contacto" data-v="len3">
+          </div>
           <span class="err-msg" id="e19">Mínimo 3 caracteres.</span>
         </div>
         <div class="fg">
           <label for="f20">20. Tel. de emergencia</label>
-          <div class="iw"><span class="ic">📞</span><input type="tel" id="f20" placeholder="+52 987 654 3210" maxlength="15" data-v="phone"></div>
+          <div class="iw"><span class="ic">📞</span>
+            <input type="tel" id="f20" placeholder="+52 987 654 3210" maxlength="15" data-v="phone">
+          </div>
           <span class="err-msg" id="e20">Mínimo 10 dígitos.</span>
         </div>
       </div>
     </div>
 
+    <!-- Botones de navegación -->
     <div class="btns">
       <button type="button" class="btn btn-prev" id="prevBtn" style="display:none" onclick="go(-1)">← Anterior</button>
       <button type="button" class="btn btn-next" id="nextBtn" onclick="go(1)">Siguiente →</button>
@@ -246,81 +418,107 @@
 </div>
 
 <script>
-let cur=0;const pages=4;
-const $=id=>document.getElementById(id);
+  // ─── Navegación entre pasos ─────────────────────────────────
+  let cur = 0;
+  const pages = 4;
+  const $ = id => document.getElementById(id);
 
-function go(dir){
-  if(dir===1&&!validatePage(cur))return;
-  cur+=dir;
-  for(let i=0;i<pages;i++){
-    $('p'+(i+1)).classList.toggle('active',i===cur);
-    $('s'+(i+1)).classList.toggle('active',i<=cur);
+  function go(dir) {
+    if (dir === 1 && !validatePage(cur)) return;
+    cur += dir;
+    for (let i = 0; i < pages; i++) {
+      $('p' + (i + 1)).classList.toggle('active', i === cur);
+      $('s' + (i + 1)).classList.toggle('active', i <= cur);
+    }
+    $('prevBtn').style.display = cur === 0 ? 'none' : 'block';
+    $('nextBtn').style.display = cur === pages - 1 ? 'none' : 'block';
+    $('subBtn').style.display = cur === pages - 1 ? 'block' : 'none';
   }
-  $('prevBtn').style.display=cur===0?'none':'block';
-  $('nextBtn').style.display=cur===pages-1?'none':'block';
-  $('subBtn').style.display=cur===pages-1?'block':'none';
-}
 
-function togglePw(id,btn){
-  const i=$(id);
-  if(i.type==='password'){i.type='text';btn.textContent='🙈'}
-  else{i.type='password';btn.textContent='👁️'}
-}
+  // ─── Toggle contraseña ─────────────────────────────────────
+  function togglePw(id, btn) {
+    const i = $(id);
+    if (i.type === 'password') { i.type = 'text'; btn.textContent = '🙈'; }
+    else { i.type = 'password'; btn.textContent = '👁️'; }
+  }
 
-const V={
-  len2:v=>v.trim().length>=2,
-  len3:v=>v.trim().length>=3,
-  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-  phone:v=>v.replace(/\D/g,'').length>=10,
-  age18:v=>{if(!v)return false;const b=new Date(v),t=new Date();return(t.getFullYear()-b.getFullYear()-(t<new Date(t.getFullYear(),b.getMonth(),b.getDate())?1:0))>=18},
-  req:v=>v!=='',
-  curp:v=>v.trim().length===18,
-  rfc:v=>{const l=v.trim().length;return l===12||l===13},
-  pw:v=>v.length>=8,
-  pwc:v=>v===$('f9').value&&v.length>0,
-  cp:v=>/^\d{5}$/.test(v.trim())
-};
+  // ─── Reglas de validación ──────────────────────────────────
+  const V = {
+    len2:  v => v.trim().length >= 2,
+    len3:  v => v.trim().length >= 3,
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    phone: v => v.replace(/\D/g, '').length >= 10,
+    age18: v => {
+      if (!v) return false;
+      const b = new Date(v), t = new Date();
+      return (t.getFullYear() - b.getFullYear() -
+        (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0)) >= 18;
+    },
+    req:  v => v !== '',
+    curp: v => v.trim().length === 18,
+    rfc:  v => { const l = v.trim().length; return l === 12 || l === 13; },
+    pw:   v => v.length >= 8,
+    pwc:  v => v === $('f9').value && v.length > 0,
+    cp:   v => /^\d{5}$/.test(v.trim())
+  };
 
-function validateField(n){
-  const el=$('f'+n),err=$('e'+n);
-  const rule=el.dataset.v;
-  const ok=V[rule](el.value);
-  el.classList.toggle('error',!ok);
-  err.classList.toggle('v',!ok);
-  return ok;
-}
+  // ─── Validar un campo individual ───────────────────────────
+  function validateField(n) {
+    const el = $('f' + n), err = $('e' + n);
+    const rule = el.dataset.v;
+    const ok = V[rule](el.value);
+    el.classList.toggle('error', !ok);
+    err.classList.toggle('v', !ok);
+    return ok;
+  }
 
-function validatePage(p){
-  const start=p*5+1,end=start+5;
-  let ok=true;
-  for(let i=start;i<end;i++)if(!validateField(i))ok=false;
-  return ok;
-}
+  // ─── Validar página completa (5 campos) ────────────────────
+  function validatePage(p) {
+    const start = p * 5 + 1, end = start + 5;
+    let ok = true;
+    for (let i = start; i < end; i++) {
+      if (!validateField(i)) ok = false;
+    }
+    return ok;
+  }
 
-for(let i=1;i<=20;i++){
-  $('f'+i).addEventListener('blur',()=>validateField(i));
-}
+  // ─── Validación en blur para los 20 campos ────────────────
+  for (let i = 1; i <= 20; i++) {
+    $('f' + i).addEventListener('blur', () => validateField(i));
+  }
 
-['f3','f20'].forEach(id=>{
-  $(id).addEventListener('input',function(){this.value=this.value.replace(/[^0-9+\s\-()]/g,'')});
-});
+  // ─── Filtro de teléfono (solo números) ─────────────────────
+  ['f3', 'f20'].forEach(id => {
+    $(id).addEventListener('input', function () {
+      this.value = this.value.replace(/[^0-9+\s\-()]/g, '');
+    });
+  });
 
-['f6','f7'].forEach(id=>{
-  $(id).addEventListener('input',function(){this.value=this.value.toUpperCase()});
-});
+  // ─── CURP y RFC en mayúsculas ──────────────────────────────
+  ['f6', 'f7'].forEach(id => {
+    $(id).addEventListener('input', function () {
+      this.value = this.value.toUpperCase();
+    });
+  });
 
-$('f4').setAttribute('max',new Date().toISOString().split('T')[0]);
+  // ─── Fecha máxima = hoy ───────────────────────────────────
+  $('f4').setAttribute('max', new Date().toISOString().split('T')[0]);
 
-$('form').addEventListener('submit',function(e){
-  e.preventDefault();
-  if(!validatePage(3))return;
-  const btn=$('subBtn'),txt=$('subTxt'),sp=$('spin');
-  btn.disabled=true;txt.style.display='none';sp.style.display='block';
-  setTimeout(()=>{
-    sp.style.display='none';txt.style.display='block';btn.disabled=false;
-    $('ok').classList.add('v');
-  },2000);
-});
+  // ─── Envío del formulario ─────────────────────────────────
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validatePage(3)) return;
+    const btn = $('subBtn'), txt = $('subTxt'), sp = $('spin');
+    btn.disabled = true;
+    txt.style.display = 'none';
+    sp.style.display = 'block';
+    setTimeout(() => {
+      sp.style.display = 'none';
+      txt.style.display = 'block';
+      btn.disabled = false;
+      $('ok').classList.add('v');
+    }, 2000);
+  });
 </script>
 </body>
 </html>
